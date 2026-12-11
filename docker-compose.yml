@@ -25,9 +25,12 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql+asyncpg://bazarat:${POSTGRES_PASSWORD}@db:5432/bazarat
+      AGENT_SOURCE_DIR: /app/agent_src
     volumes:
       - ./data/storage:/data/storage
       - ./data/builds:/data/builds
+      # ИСПРАВЛЕННЫЙ МАУНТ ЗДЕСЬ:
+      - ./agent:/app/agent_src:ro
     ports:
       - "8000:8000"
     command: >
@@ -36,3 +39,4 @@ services:
 
 volumes:
   pgdata:
+  
