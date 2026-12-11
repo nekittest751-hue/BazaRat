@@ -6,6 +6,7 @@ import uuid
 from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, Request, status
+from pydantic import BaseModel
 from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
@@ -107,6 +108,31 @@ async def pending_tasks(agent: CurrentAgent, session: DbSession, limit: int = 20
         out.append({"id": str(task.id), "seq": task.seq, "command": task.command})
     return {"tasks": out}
 
+
+# ---------- streaming terminal output ----------
+
+class TaskOutput(BaseModel):
+    task_id: uuid.UUID
+    chunk: str
+
+
+@router.post("/output", status_code=status.HTTP_204_NO_CONTENT)
+async def task_output(payload: TaskOutput, agent: CurrentAgent, session: DbSession) -> None:
+    task = await session.get(Task, payload.task_id)
+    if task is None or task.agent_id != agent.id:
+        return
+    res = task.result or {}
+    res["output"] = ((res.get("output") or "") + payload.chunk)[-262_144:]
+    task.result = res
+    task.status = TaskStatus.RUNNING
+    await hub.publish(
+        "task_output",
+        {"task_id": str(task.id), "agent_id": str(agent.id), "chunk": payload.chunk},
+        agent_id=agent.id,
+    )
+
+
+# ---------- results ----------
 
 @router.post("/result", status_code=status.HTTP_204_NO_CONTENT)
 async def submit_result(payload: TaskResult, agent: CurrentAgent, session: DbSession) -> None:
