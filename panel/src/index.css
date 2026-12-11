@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --neon: 124 92 255;
+}
+
+body {
+  @apply bg-void text-zinc-200 antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 12% -10%, rgba(124, 92, 255, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 95% 10%, rgba(34, 211, 238, 0.12), transparent 55%),
+    radial-gradient(700px 700px at 50% 120%, rgba(124, 92, 255, 0.1), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.045] shadow-glass;
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+  }
+  .glass-strong {
+    @apply rounded-2xl border border-white/15 bg-white/[0.075] shadow-glass;
+    backdrop-filter: blur(34px) saturate(190%);
+  }
+  .neon-text {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(100deg, #a78bfa, #22d3ee);
+  }
+  .btn {
+    @apply rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 border border-white/10 bg-white/5 hover:bg-white/10 active:scale-[.98];
+  }
+  .btn-neon {
+    @apply btn border-transparent text-white shadow-neon;
+    background-image: linear-gradient(100deg, #7c5cff, #4f46e5);
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none placeholder:text-zinc-500 focus:border-neon/60 focus:ring-2 focus:ring-neon/20;
+  }
+  .tab {
+    @apply rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors;
+  }
+  .tab-active {
+    @apply bg-neon/20 text-white;
+  }
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-white/10; }
+::-webkit-scrollbar-thumb:hover { @apply bg-white/20; }
