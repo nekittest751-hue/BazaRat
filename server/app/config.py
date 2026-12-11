@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     public_base_url: str = Field(default="http://127.0.0.1:8000", alias="PUBLIC_BASE_URL")
     storage_dir: Path = Field(default=Path("/data/storage"), alias="STORAGE_DIR")
     build_dir: Path = Field(default=Path("/data/builds"), alias="BUILD_DIR")
+    
+    # ИСПРАВЛЕННАЯ ПЕРЕМЕННАЯ ЗДЕСЬ:
+    agent_source_dir: Path = Field(default=Path("/app/agent_src"), alias="AGENT_SOURCE_DIR")
 
     admin_username: str = Field(default="admin", alias="ADMIN_USERNAME")
     admin_password: str = Field(default="admin", alias="ADMIN_PASSWORD")
